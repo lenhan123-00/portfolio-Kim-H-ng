@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lê Thị Kim Hường — IT / Frontend &amp; Web Intern Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="logo">kh<span>.</span></a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#projects" data-t="navProjects">Dự án</a>
+        <a href="#about" data-t="navAbout">Kỹ năng &amp; Vai trò</a>
+        <a href="#craft" data-t="navCraft">Nhiếp ảnh</a>
+        <a href="#contact" data-t="navContact">Liên hệ</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="pill-btn" title="Đổi giao diện Sáng / Tối">☀</button>
+        <button type="button" id="lang-toggle" class="pill-btn mono">EN</button>
+        <a href="cv.html" class="pill-btn primary" data-t="navCv">Xem CV</a>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scroll-progress"></div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="status-pill mono">
+              <span class="status-dot"></span>
+              <span data-t="statusPill">Sẵn sàng thực tập IT · Frontend / Web / Data-AI</span>
+            </div>
+            <p class="hero-intro" data-t="heroIntro">Mình là Lê Thị Kim Hường.</p>
+            <h1 class="hero-title" data-t="heroTitle">Mình thích xây web<br><span class="hl">có ích mỗi ngày.</span></h1>
+            <p class="hero-desc" data-t="heroDesc">
+              Mình học Khoa học Dữ liệu ở IUH. Mình hay chọn một việc đang bất tiện rồi thử làm thành web app — như xếp lịch học hoặc xem góc ghế trong rạp.
+            </p>
+            <div class="hero-cta">
+              <a href="#projects" class="cta-main" data-t="ctaExplore">Xem dự án ↓</a>
+              <a href="cv.html" class="cta-ghost" data-t="ctaCv">Mở CV ↗</a>
+            </div>
+            <div class="hero-edu mono">
+              <span>◆</span>
+              <span data-t="heroEdu">Khoa học Dữ liệu · Đại học Công nghiệp TP.HCM (IUH)</span>
+            </div>
+          </div>
+
+          <div class="hero-stage terminal-window" aria-label="Tóm tắt hồ sơ kỹ thuật">
+            <div class="terminal-top"><span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mono">profile.sh</span><span class="terminal-state mono">ONLINE</span></div>
+            <div class="terminal-body mono">
+              <p><b>kimhu@iuh</b><span>:~$</span> whoami</p>
+              <p class="terminal-output">Lê Thị Kim Hường<br><span>Data Science · Frontend / Web</span></p>
+              <p><b>kimhu@iuh</b><span>:~$</span> ls ./projects</p>
+              <ul><li>iuh-planner/</li><li>cinema-seat-view/</li><li>mira-fit/</li><li>+ 2 projects</li></ul>
+              <p class="terminal-prompt"><b>kimhu@iuh</b><span>:~$</span> <i aria-hidden="true"></i></p>
+            </div>
+            <div class="terminal-bottom mono"><span><i></i> BUILD: READY</span><span>HTML · JS · FIREBASE</span></div>
+          </div>
+        </div>
+
+        <div class="hero-foot">
+          <div class="hero-stats">
+            <span class="stat-pill" data-t="stat1">05 dự án đã deploy</span>
+            <span class="stat-pill" data-t="stat2">Web · Firebase · Workers</span>
+            <span class="stat-pill" data-t="stat3">IUH · Khoa học Dữ liệu</span>
+          </div>
+          <span class="mono">HTML / CSS · JavaScript · React · Firebase · Python</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS (BENTO GRID) -->
+    <section id="projects" class="section alt">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow mono" data-t="eyebrow1">// 01 · SELECTED PROJECTS</div>
+            <h2 class="sec-title" data-t="sec1Title">Project đang chạy.</h2>
+          </div>
+          <p class="sec-desc" data-t="sec1Desc">Một số thứ mình đã làm, từ lịch học đến mô phỏng ghế rạp. Mở demo để xem trực tiếp.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Lọc dự án">
+          <button type="button" class="filter-btn active" data-filter="all">Tất cả (5)</button>
+          <button type="button" class="filter-btn" data-filter="graphics">3D &amp; Graphics (1)</button>
+          <button type="button" class="filter-btn" data-filter="ai">AI &amp; E-Commerce (1)</button>
+          <button type="button" class="filter-btn" data-filter="firebase">Firebase &amp; PWA (3)</button>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT & RECRUITER ROLE FIT -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow mono" data-t="eyebrow3">// 02 · ABOUT &amp; TOOLKIT</div>
+            <h2 class="sec-title" data-t="sec3Title">Học bằng cách làm.</h2>
+          </div>
+          <p class="sec-desc" data-t="sec3Desc">Mình học Khoa học Dữ liệu ở IUH và tự làm web app để hiểu sâu hơn về giao diện, dữ liệu và cách đưa sản phẩm lên mạng.</p>
+        </div>
+
+        <div class="role-tabs">
+          <span class="mono" style="font-size:12px;color:var(--muted)">FOCUS:</span>
+          <button type="button" class="role-tab active" data-role="frontend">Frontend / UI</button>
+          <button type="button" class="role-tab" data-role="fullstack">Web &amp; Cloud</button>
+          <button type="button" class="role-tab" data-role="data">Data &amp; AI</button>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-box">
+            <div class="profile-row">
+              <img src="avatar.jpg" alt="Lê Thị Kim Hường" class="profile-avatar">
+              <div>
+                <h3 style="font-size:18px">Lê Thị Kim Hường</h3>
+                <p style="font-size:13px;color:var(--accent-teal)">Khoa học Dữ liệu · ĐH Công nghiệp TP.HCM (IUH)</p>
+              <p style="font-size:12.5px;color:var(--muted)">09/2025 – Hiện tại</p>
+              </div>
+            </div>
+            <p id="role-pitch" style="font-size:14px;color:var(--muted)"></p>
+            <p style="font-size:13.5px;color:var(--muted)">
+              <strong style="color:var(--ink)">Kinh nghiệm làm việc thêm:</strong> Nhân viên Phục vụ &amp; Pha chế (02/2026 – 05/2026) — giao tiếp khách hàng, hỗ trợ thu ngân và phối hợp nhóm trong giờ cao điểm.
+            </p>
+          </div>
+
+          <div class="about-box" id="toolkit-box">
+            <div class="toolkit-group">
+              <div class="toolkit-label mono">Frontend &amp; Graphics</div>
+              <div class="toolkit-pills">
+                <span class="tool-pill" data-skill="html">HTML5 / CSS3</span>
+                <span class="tool-pill" data-skill="js">JavaScript (ES6+)</span>
+                <span class="tool-pill" data-skill="react">React (Vite)</span>
+                <span class="tool-pill" data-skill="tailwind">Tailwind CSS</span>
+                <span class="tool-pill" data-skill="webgl">SVG &amp; WebGL 3D</span>
+              </div>
+            </div>
+            <div class="toolkit-group">
+              <div class="toolkit-label mono">Backend, Cloud &amp; AI</div>
+              <div class="toolkit-pills">
+                <span class="tool-pill" data-skill="firebase">Firebase Auth &amp; Firestore</span>
+                <span class="tool-pill" data-skill="hosting">Firebase Hosting / Netlify</span>
+                <span class="tool-pill" data-skill="workers">Cloudflare Workers AI</span>
+                <span class="tool-pill" data-skill="pwa">PWA</span>
+              </div>
+            </div>
+            <div class="toolkit-group">
+              <div class="toolkit-label mono">Languages, Data &amp; Tools</div>
+              <div class="toolkit-pills">
+                <span class="tool-pill" data-skill="python">Python</span>
+                <span class="tool-pill" data-skill="java">Java (OOP)</span>
+                <span class="tool-pill" data-skill="cpp">C / C++</span>
+                <span class="tool-pill" data-skill="sql">SQL</span>
+                <span class="tool-pill" data-skill="git">Git / GitHub</span>
+                <span class="tool-pill" data-skill="lr">Lightroom Classic</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTOGRAPHY (COMPACT SIDE HOBBY) -->
+    <section id="craft" class="section alt">
+      <div class="container">
+        <div class="sec-head" style="margin-bottom:24px">
+          <div>
+            <div class="eyebrow mono" data-t="eyebrow2">// 03 · SỞ THÍCH CÁ NHÂN</div>
+            <h2 class="sec-title" data-t="sec2Title">Nhiếp ảnh &amp; Behance</h2>
+          </div>
+          <p class="sec-desc" data-t="sec2Desc">Ngoài thời gian học và code, mình thích chụp ảnh chân dung, phong cảnh và chỉnh màu cơ bản bằng Lightroom.</p>
+        </div>
+
+        <a href="https://www.behance.net/huongle48" target="_blank" rel="noopener" class="photo-tile photo-feature">
+          <span class="exif mono">SIDE PROJECT · PHOTOGRAPHY</span>
+          <strong>Chụp ảnh, chỉnh màu, giữ lại góc nhìn của mình.</strong>
+          <span style="font-size:13px;color:var(--muted)">Một chút ngoài code — xem ảnh trên Behance ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact-box">
+      <div class="container">
+        <div class="eyebrow mono" data-t="contactEyebrow">// 04 · KẾT NỐI</div>
+        <h2 class="contact-title" data-t="contactTitle">Mình đang tìm vị trí thực tập.</h2>
+        <p class="sec-desc" style="max-width:58ch" data-t="contactDesc">
+          Mình quan tâm Frontend / Web. Nếu bạn muốn trao đổi về một vị trí phù hợp, mình rất sẵn lòng trò chuyện.
+        </p>
+
+        <div class="email-row">
+          <a href="mailto:leh806749@gmail.com" class="email-link">leh806749@gmail.com ↗</a>
+          <button type="button" id="copy-email" class="pill-btn mono">⧉ Copy</button>
+          <a href="tel:0399700473" class="pill-btn mono">Điện thoại ↗</a>
+          <a href="https://www.behance.net/huongle48" target="_blank" rel="noopener" class="pill-btn">Behance ↗</a>
+          <a href="cv.html" class="pill-btn primary">Xem CV (A4 / PDF) ↗</a>
+        </div>
+
+        <div class="watermark" aria-hidden="true">Kim Hường.</div>
+
+        <footer class="footer-bar">
+          <span>© 2026 Lê Thị Kim Hường — Bình Thạnh, TP. Hồ Chí Minh</span>
+          <span class="mono">Built for IT Internship Applications</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- CASE STUDY MODAL -->
+  <div id="case-modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" id="modal-close" class="modal-close" aria-label="Đóng">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

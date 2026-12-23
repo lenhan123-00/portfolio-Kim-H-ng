@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV — Lê Thị Kim Hường | IT / Frontend & Web Intern</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --line: #cbd5e1;
+      --bg-page: #e2e8f0;
+      --paper: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      color: var(--ink);
+      background: var(--bg-page);
+      line-height: 1.48;
+      font-size: 13px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .toolbar {
+      max-width: 900px;
+      margin: 18px auto 12px;
+      padding: 10px 16px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .toolbar-actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      border: 1px solid rgba(255,255,255,0.22);
+      background: transparent;
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: rgba(255,255,255,0.12); }
+    .btn-primary { background: #14b8a6; border-color: #14b8a6; color: #042f2e; }
+    .btn-primary:hover { background: #2dd4bf; }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 28px;
+      background: var(--paper);
+      padding: 15mm 16mm;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+    }
+
+    /* Header */
+    .cv-header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 11px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .cv-head-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .cv-photo {
+      width: 82px;
+      height: 104px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .cv-name {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .cv-role {
+      margin-top: 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .cv-contact {
+      display: grid;
+      grid-template-columns: auto auto;
+      gap: 3px 16px;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: right;
+    }
+    .cv-contact a { color: var(--ink); text-decoration: none; font-weight: 500; }
+    .cv-contact a:hover { color: var(--accent); text-decoration: underline; }
+
+    /* 2-Column Layout */
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 31% 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .sidebar {
+      border-right: 1px solid var(--line);
+      padding-right: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sec-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+      border-bottom: 1.5px solid var(--accent);
+      padding-bottom: 3px;
+      margin-bottom: 8px;
+    }
+
+    .about-text {
+      font-size: 11.8px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .edu-school { font-weight: 700; font-size: 12px; color: var(--ink); }
+    .edu-major { font-size: 11.5px; color: var(--accent); font-weight: 600; margin-top: 2px; }
+    .edu-meta { font-size: 11px; color: var(--subtle); margin-top: 2px; }
+
+    .skill-group { margin-bottom: 8px; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .skill-items {
+      font-size: 11.3px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .list-plain { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .list-plain li {
+      font-size: 11.4px;
+      color: var(--muted);
+      padding-left: 11px;
+      position: relative;
+    }
+    .list-plain li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Projects & Experience */
+    .item { margin-bottom: 11px; }
+    .item:last-child { margin-bottom: 0; }
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .item-title {
+      font-size: 12.6px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .item-role {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .item-tech {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 10.3px;
+      color: var(--muted);
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      padding: 2px 7px;
+      border-radius: 4px;
+      display: inline-block;
+      margin: 4px 0 5px;
+    }
+    .item-bullets {
+      list-style: disc;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .item-bullets li {
+      font-size: 11.6px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .item-bullets strong { color: var(--ink); font-weight: 600; }
+    .item-link {
+      margin-top: 4px;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 10.5px;
+      color: var(--accent);
+    }
+    .item-link a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .item-link a:hover { text-decoration: underline; }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 10mm 12mm;
+        box-shadow: none;
+      }
+      a { color: inherit; }
+      @page { size: A4; margin: 0; }
+    }
+    @media (max-width: 820px) {
+      .sheet { width: 100%; padding: 20px; }
+      .cv-header { flex-direction: column; align-items: flex-start; }
+      .cv-contact { text-align: left; grid-template-columns: 1fr; }
+      .cv-grid { grid-template-columns: 1fr; }
+      .sidebar { border-right: 0; border-bottom: 1px solid var(--line); padding-right: 0; padding-bottom: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <strong>CV chuẩn IT Intern — Lê Thị Kim Hường</strong>
+      <span style="opacity:0.75">Nhấn "Xuất PDF" và chọn Save as PDF (khổ A4)</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" id="lang-btn" class="btn">EN / VI</button>
+      <a href="index.html" class="btn">← Về Portfolio</a>
+      <button type="button" onclick="window.print()" class="btn btn-primary">In / Xuất PDF</button>
+    </div>
+  </div>
+
+  <article class="sheet" id="cv-sheet">
+    <header class="cv-header">
+      <div>
+        <h1 class="cv-name">Lê Thị Kim Hường</h1>
+        <p class="cv-role" data-i18n="role">IT / Frontend &amp; Web Development Intern</p>
+      </div>
+      <div class="cv-head-right">
+        <div class="cv-contact">
+          <span>Email: <a href="mailto:leh806749@gmail.com">leh806749@gmail.com</a></span>
+          <span>SĐT: <a href="tel:0399700473">0399700473</a></span>
+          <span>Portfolio: <a href="index.html">kimhuong.portfolio</a></span>
+          <span>Behance: <a href="https://www.behance.net/huongle48" target="_blank" rel="noopener">behance.net/huongle48</a></span>
+          <span style="grid-column: 1 / -1;" data-i18n="location">Bình Thạnh, TP. Hồ Chí Minh, Việt Nam</span>
+        </div>
+        <img src="avatar.jpg" alt="Ảnh thẻ Lê Thị Kim Hường" class="cv-photo">
+      </div>
+    </header>
+
+    <div class="cv-grid">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+        <section>
+          <h2 class="sec-title" data-i18n="aboutTitle">Giới thiệu</h2>
+          <p class="about-text" data-i18n="aboutBody">
+            Sinh viên ngành Khoa học Dữ liệu (IUH), tự xây dựng và triển khai nhiều web app thực tế (từ giao diện 3D WebGL/SVG đến ứng dụng tích hợp AI &amp; Firebase). Mong muốn ứng tuyển vị trí Thực tập sinh IT để học hỏi quy trình làm việc thực tế và đóng góp vào sản phẩm.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="sec-title" data-i18n="eduTitle">Học vấn</h2>
+          <div class="edu-school" data-i18n="eduSchool">ĐH Công nghiệp TP.HCM (IUH)</div>
+          <div class="edu-major" data-i18n="eduMajor">Khoa học Dữ liệu</div>
+          <div class="edu-meta" data-i18n="eduTime">09/2025 – Hiện tại</div>
+        </section>
+
+        <section>
+          <h2 class="sec-title" data-i18n="skillsTitle">Kỹ năng kỹ thuật</h2>
+          <div class="skill-group">
+            <div class="skill-label">Frontend &amp; UI Graphics</div>
+            <div class="skill-items">HTML5, CSS3, JavaScript (ES6+), React (Vite), Tailwind CSS, SVG, WebGL / 3D Canvas</div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-label">Backend, Cloud &amp; AI</div>
+            <div class="skill-items">Firebase (Auth, Firestore, Hosting), Cloudflare Workers &amp; Workers AI, REST API, PWA, Netlify</div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-label">Ngôn ngữ &amp; Dữ liệu</div>
+            <div class="skill-items">Python, Java (OOP), C/C++, SQL cơ bản</div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-label">Công cụ &amp; Thiết kế</div>
+            <div class="skill-items">Git / GitHub, Wrangler CLI, Adobe Lightroom Classic, Figma cơ bản</div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="sec-title" data-i18n="softTitle">Kỹ năng mềm &amp; Sở thích</h2>
+          <ul class="list-plain">
+            <li data-i18n="soft1">Tự học nhanh &amp; triển khai sản phẩm thực tế</li>
+            <li data-i18n="soft2">Giao tiếp khách hàng &amp; làm việc nhóm</li>
+            <li data-i18n="soft3">Sở thích: Chụp ảnh &amp; chỉnh màu Lightroom (Behance)</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="sec-title" data-i18n="langTitle">Ngoại ngữ</h2>
+          <ul class="list-plain">
+            <li data-i18n="lang1">Tiếng Việt — Bản ngữ</li>
+            <li data-i18n="lang2">Tiếng Anh — Đọc hiểu tài liệu kỹ thuật</li>
+          </ul>
+        </section>
+      </aside>
+
+      <!-- RIGHT MAIN COLUMN -->
+      <main class="main">
+        <section>
+          <h2 class="sec-title" data-i18n="projTitle">Dự án tiêu biểu (Selected Projects)</h2>
+
+          <div class="item">
+            <div class="item-head">
+              <span class="item-title">1. Cinema Seat View — Mô phỏng góc nhìn ghế rạp 2D/3D</span>
+              <span class="item-role">Solo Developer</span>
+            </div>
+            <div class="item-tech">React · Vite · WebGL / 3D Canvas · SVG · Firebase Hosting &amp; Auth</div>
+            <ul class="item-bullets">
+              <li data-i18n="p1b1"><strong>Bài toán:</strong> Giúp người xem phim hình dung chính xác góc nhìn thực tế từ từng vị trí ghế trước khi chọn chỗ.</li>
+              <li data-i18n="p1b2"><strong>Đóng góp:</strong> Xây dựng bản đồ ghế SVG tương tác cho 5 cụm rạp, 26 phòng chiếu (2.976 ghế), đồng bộ tức thì với mô phỏng 3D WebGL theo thời gian thực (3 góc camera: Seat View, Top View, 3D Overview; 3 chế độ ánh sáng; kính 3D anaglyph).</li>
+              <li data-i18n="p1b3"><strong>Kết quả:</strong> Tính toán và hiển thị thông số hình học từng ghế (khoảng cách, độ cao sàn, góc ngước, góc xoay ngang, độ rộng màn hình °FOV) kèm trang Admin hiệu chỉnh.</li>
+            </ul>
+            <div class="item-link">Demo: <a href="https://cinema-seat-view.web.app/" target="_blank" rel="noopener">cinema-seat-view.web.app</a></div>
+          </div>
+
+          <div class="item">
+            <div class="item-head">
+              <span class="item-title">2. MIRA FIT — E-Commerce, Thử đồ Avatar &amp; AI Stylist</span>
+              <span class="item-role">Frontend &amp; Cloud Developer</span>
+            </div>
+            <div class="item-tech">HTML5 · Tailwind CSS · JavaScript · Cloudflare Workers &amp; Workers AI</div>
+            <ul class="item-bullets">
+              <li data-i18n="p2b1"><strong>Bài toán:</strong> Nâng cao trải nghiệm mua sắm thời trang trực tuyến bằng thử đồ trực quan trên nhiều vóc dáng và tư vấn phối đồ tự động.</li>
+              <li data-i18n="p2b2"><strong>Đóng góp:</strong> Phát triển phòng thử đồ ảo cho 40 sản phẩm × 3 nhân vật avatar (120 trạng thái Trước / Sau / So sánh song song), giỏ hàng, lọc đa tiêu chí và trang quản lý sản phẩm.</li>
+              <li data-i18n="p2b3"><strong>Kết quả:</strong> Tích hợp Chatbot AI qua Cloudflare Workers AI (`@cf/meta/llama-3.1-8b-instruct-fast`) kèm cơ chế Local Smart Stylist fallback và timeout 4.5s đảm bảo phản hồi liên tục.</li>
+            </ul>
+            <div class="item-link">Demo: <a href="https://mira-fit-chatbot.mirafit-demo-2026.workers.dev/trang-chu/TrangChu" target="_blank" rel="noopener">mira-fit-chatbot.mirafit-demo-2026.workers.dev</a></div>
+          </div>
+
+          <div class="item">
+            <div class="item-head">
+              <span class="item-title">3. IUH Planner — Quản lý lịch học &amp; việc cần làm</span>
+              <span class="item-role">Full-Stack Web Developer</span>
+            </div>
+            <div class="item-tech">JavaScript (ES6+) · HTML/CSS · Firebase Authentication · Cloud Firestore</div>
+            <ul class="list-bullets item-bullets">
+              <li data-i18n="planner1"><strong>Đóng góp:</strong> Xây dựng thời khóa biểu theo tuần, lịch trình hằng ngày và danh sách việc cần làm; hỗ trợ nhập nhanh lịch học IUH.</li>
+              <li data-i18n="planner2"><strong>Kết quả:</strong> Lưu lịch trên trình duyệt và đồng bộ qua Firebase khi người dùng đăng nhập Google.</li>
+            </ul>
+            <div class="item-link">Demo: <a href="https://planner-d833b.web.app/" target="_blank" rel="noopener">planner-d833b.web.app</a></div>
+          </div>
+
+          <div class="item">
+            <div class="item-head">
+              <span class="item-title">4. Sổ Tay Học Tập — Theo dõi điểm &amp; GPA</span>
+              <span class="item-role">Full-Stack Web Developer</span>
+            </div>
+            <div class="item-tech">JavaScript (ES6+) · HTML/CSS · Firebase Authentication · Cloud Firestore</div>
+            <ul class="list-bullets item-bullets">
+              <li data-i18n="p3b1"><strong>Đóng góp:</strong> Xây dựng web app giúp sinh viên theo dõi điểm, tính GPA và quản lý lộ trình môn học.</li>
+              <li data-i18n="p3b2"><strong>Kết quả:</strong> Triển khai xác thực người dùng và đồng bộ dữ liệu cá nhân lên Firestore trên Firebase Hosting.</li>
+            </ul>
+            <div class="item-link">Demo: <a href="https://so-tay-hoc-tap-b8146.web.app/" target="_blank" rel="noopener">so-tay-hoc-tap-b8146.web.app</a></div>
+          </div>
+
+          <div class="item">
+            <div class="item-head">
+              <span class="item-title">5. Nam Kỳ Memories — Atlas Văn Hóa Song Ngữ (PWA)</span>
+              <span class="item-role">Frontend Developer</span>
+            </div>
+            <div class="item-tech">HTML5 · Tailwind CSS · JavaScript · Progressive Web App (PWA) · Netlify</div>
+            <ul class="item-bullets">
+              <li data-i18n="p4b1"><strong>Đóng góp:</strong> Xây dựng ứng dụng tra cứu địa điểm văn hóa hỗ trợ lọc theo khu vực/chủ đề, nội dung song ngữ Việt–Anh và tối ưu cài đặt offline qua PWA.</li>
+            </ul>
+            <div class="item-link">Demo: <a href="https://leafy-cranachan-43d0c6.netlify.app/" target="_blank" rel="noopener">leafy-cranachan-43d0c6.netlify.app</a></div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="sec-title" data-i18n="expTitle">Kinh nghiệm làm việc</h2>
+          <div class="item">
+            <div class="item-head">
+              <span class="item-title" data-i18n="exp2Title">Nhân viên Phục vụ &amp; Pha chế (Part-time)</span>
+              <span class="item-role">02/2026 – 05/2026</span>
+            </div>
+            <ul class="item-bullets">
+              <li data-i18n="exp2b1">Phục vụ khách hàng, hỗ trợ thu ngân và phối hợp nhịp nhàng với đội ngũ trong khung giờ cao điểm; rèn luyện kỹ năng giao tiếp và xử lý tình huống nhanh.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <div class="item-head">
+              <span class="item-title" data-i18n="exp1Title">Chụp ảnh tự do (Freelance / Sở thích cá nhân)</span>
+              <span class="item-role">2020 – Hiện tại</span>
+            </div>
+            <ul class="item-bullets">
+              <li data-i18n="exp1b1">Chụp ảnh chân dung, phong cảnh và chỉnh sửa màu cơ bản bằng Adobe Lightroom Classic (lưu trữ trên Behance).</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </article>
+
+  <script>
+    const vi = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => { vi[el.dataset.i18n] = el.innerHTML; });
+    const en = {
+      role: 'IT / Frontend & Web Development Intern',
+      location: 'Binh Thanh District, Ho Chi Minh City, Vietnam',
+      aboutTitle: 'About Me',
+      aboutBody: 'Data Science student at IUH with hands-on experience building and deploying web apps—from 3D WebGL/SVG simulators to AI-integrated e-commerce and Firebase cloud apps. Seeking an IT Intern role to contribute and learn in a real production team.',
+      eduTitle: 'Education',
+      eduSchool: 'Industrial University of Ho Chi Minh City (IUH)',
+      eduMajor: 'Data Science',
+      eduTime: '09/2025 – Present',
+      skillsTitle: 'Technical Skills',
+      softTitle: 'Soft Skills & Interests',
+      soft1: 'Fast self-learner with hands-on deployment experience',
+      soft2: 'Customer communication & teamwork',
+      soft3: 'Hobby: Portrait/landscape photography & Lightroom (Behance)',
+      langTitle: 'Languages',
+      lang1: 'Vietnamese — Native',
+      lang2: 'English — Technical reading & documentation',
+      projTitle: 'Selected Technical Projects',
+      p1b1: '<strong>Goal:</strong> Let moviegoers preview realistic eye-level viewing angles from any auditorium seat before choosing seats.',
+      p1b2: '<strong>Contributions:</strong> Built interactive SVG seat maps across 5 cinema complexes, 26 rooms (2,976 seats), synced in real time with a 3D WebGL simulator (Seat View, Top View, 3D Overview; 3 lighting states; 3D anaglyph mode).',
+      p1b3: '<strong>Result:</strong> Implemented live per-seat geometry telemetry (screen distance, floor elevation, yaw, upward tilt, °FOV) and an admin calibration gate.',
+      p2b1: '<strong>Goal:</strong> Improve online fashion shopping with multi-persona virtual try-on and automated outfit recommendations.',
+      p2b2: '<strong>Contributions:</strong> Built a virtual try-on studio covering 40 products × 3 avatars (120 Before/After/Side-by-Side states), shopping cart, multi-filter catalog, and shop manager.',
+      p2b3: '<strong>Result:</strong> Integrated an AI Stylist via Cloudflare Workers AI (Llama 3.1 8B Fast) with a 4.5s timeout and instant Local Smart Stylist fallback.',
+      planner1: '<strong>Contributions:</strong> Built a weekly timetable, daily schedule, and to-do list with quick IUH timetable entry.',
+      planner2: '<strong>Result:</strong> Data is saved in the browser and syncs through Firebase after Google sign-in.',
+      p3b1: '<strong>Contributions:</strong> Built a student app for tracking grades, calculating GPA, and managing course progress.',
+      p3b2: '<strong>Result:</strong> Implemented Firebase Authentication and real-time user data persistence in Cloud Firestore on Firebase Hosting.',
+      p4b1: '<strong>Contributions:</strong> Developed a bilingual (VI/EN) cultural location atlas with region/topic filters and offline-capable PWA support on Netlify.',
+      expTitle: 'Work Experience',
+      exp1Title: 'Freelance / Hobby Photography',
+      exp1b1: 'Portrait and landscape photography with basic color editing in Adobe Lightroom Classic (archived on Behance).',
+      exp2Title: 'Service & Barista Staff (Part-time)',
+      exp2b1: 'Handled customer service, cashier support, and cross-team coordination during peak shifts; strengthened communication and fast problem-solving.'
+    };
+    let lang = 'vi';
+    document.getElementById('lang-btn').addEventListener('click', () => {
+      lang = lang === 'vi' ? 'en' : 'vi';
+      const dict = lang === 'vi' ? vi : en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        if (dict[el.dataset.i18n]) el.innerHTML = dict[el.dataset.i18n];
+      });
+    });
+  </script>
+</body>
+</html>
