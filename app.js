@@ -256,8 +256,8 @@
       sec3Title: 'Học bằng cách làm.',
       sec3Desc: 'Mình học Khoa học Dữ liệu ở IUH và tự làm web app để hiểu sâu hơn về giao diện, dữ liệu và cách đưa sản phẩm lên mạng.',
       contactEyebrow: '// 04 · KẾT NỐI',
-      contactTitle: 'Mình đang tìm vị trí thực tập.',
-      contactDesc: 'Mình quan tâm Frontend / Web. Nếu bạn muốn trao đổi về một vị trí phù hợp, mình rất sẵn lòng trò chuyện.'
+      contactTitle: 'Tìm vị trí thực tập.',
+      contactDesc: 'Quan tâm Frontend / Web. Sẵn sàng trao đổi về cơ hội phù hợp.'
     },
     en: {
       navProjects: 'Projects',
@@ -285,8 +285,8 @@
       sec3Title: 'Learning by building.',
       sec3Desc: 'I study Data Science at IUH and build web apps to get more practice with interfaces, data, and shipping.',
       contactEyebrow: '// 04 · CONNECT',
-      contactTitle: 'I’m looking for an internship.',
-      contactDesc: 'I’m interested in Frontend / Web roles. If you think there could be a fit, I’d be glad to talk.'
+      contactTitle: 'Seeking an internship.',
+      contactDesc: 'Interested in Frontend / Web. Open to discussing relevant opportunities.'
     }
   };
 
